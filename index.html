@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SLA · Soporte a Plataformas Académicas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#EAEEEA;
+    --surface:#FCFCF9;
+    --surface-2:#F1F4EE;
+    --ink:#15241C;
+    --ink-soft:#38473F;
+    --muted:#63726A;
+    --line:#D6DDD4;
+    --brand:#1E6E56;
+    --brand-deep:#123c30;
+    --brand-tint:#DBE9E1;
+    --gold:#A9821A;
+    --crit:#B23A2E; --crit-tint:#F5E4E0;
+    --med:#B0761A;  --med-tint:#F4ECD8;
+    --ok:#2F8F5B;   --ok-tint:#DEF0E6;
+    --r:14px;
+    --shadow:0 1px 2px rgba(20,35,28,.05), 0 12px 28px -18px rgba(20,35,28,.35);
+    --maxw:1080px;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Inter",system-ui,sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3{font-family:"Spectral",serif;line-height:1.12;font-weight:600;letter-spacing:-.01em}
+  .mono{font-family:"IBM Plex Mono",monospace}
+  a{color:var(--brand);text-decoration:none}
+
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+
+  /* ---------- Header ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(234,238,234,.82);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+  .brand{display:flex;align-items:center;gap:11px;font-weight:600;font-size:14.5px;letter-spacing:-.01em}
+  .brand .dot{
+    width:30px;height:30px;border-radius:8px;flex:none;
+    background:var(--brand-deep);color:#fff;
+    display:grid;place-items:center;font-family:"Spectral",serif;font-weight:700;font-size:15px;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);
+  }
+  .brand small{display:block;color:var(--muted);font-weight:500;font-size:11.5px;letter-spacing:.02em}
+  .print{
+    border:1px solid var(--line);background:var(--surface);color:var(--ink-soft);
+    font:inherit;font-size:13px;font-weight:500;
+    padding:8px 14px;border-radius:9px;cursor:pointer;transition:.18s;
+    display:inline-flex;align-items:center;gap:7px;
+  }
+  .print:hover{border-color:var(--brand);color:var(--brand)}
+
+  /* ---------- Hero ---------- */
+  .hero{padding:56px 0 40px}
+  .eyebrow{
+    font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:600;
+    letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:18px;
+    display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  }
+  .eyebrow::before{content:"";width:26px;height:1.5px;background:var(--gold)}
+  .hero h1{font-size:clamp(2.3rem,5.4vw,3.6rem);font-weight:700;max-width:16ch}
+  .hero .lede{
+    font-size:clamp(1.05rem,1.9vw,1.28rem);color:var(--ink-soft);
+    max-width:56ch;margin-top:20px;font-weight:400;
+  }
+  .hero .lede b{color:var(--ink);font-weight:600}
+
+  .heroGrid{display:grid;grid-template-columns:1.15fr .85fr;gap:34px;align-items:stretch;margin-top:8px}
+  @media(max-width:840px){.heroGrid{grid-template-columns:1fr;gap:26px}}
+
+  .meta{display:flex;gap:26px;flex-wrap:wrap;margin-top:30px;padding-top:24px;border-top:1px solid var(--line)}
+  .meta div{min-width:120px}
+  .meta .k{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .meta .v{font-weight:600;font-size:15px;margin-top:3px}
+
+  /* ---------- Signature: availability console ---------- */
+  .console{
+    background:var(--brand-deep);
+    color:#EAF2ED;border-radius:20px;padding:30px 28px;
+    box-shadow:var(--shadow);position:relative;overflow:hidden;
+    display:flex;flex-direction:column;justify-content:space-between;
+  }
+  .console::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(120% 90% at 85% -10%, rgba(169,130,26,.22), transparent 55%);
+  }
+  .console h3{color:#fff;font-size:1rem;font-family:"Inter";font-weight:600;letter-spacing:-.01em}
+  .console .sub{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#8fb6a6}
+  .ringWrap{display:flex;align-items:center;gap:22px;margin:20px 0 22px;position:relative;z-index:1}
+  .ring{width:118px;height:118px;flex:none}
+  .ring circle{fill:none;stroke-width:11;stroke-linecap:round}
+  .ring .track{stroke:rgba(255,255,255,.12)}
+  .ring .prog{stroke:#5FD39B;transform:rotate(-90deg);transform-origin:50% 50%;transition:stroke-dashoffset 1.6s cubic-bezier(.2,.7,.2,1)}
+  .ringNum{font-family:"IBM Plex Mono",monospace;font-weight:600}
+  .ringNum b{font-size:2.15rem;color:#fff;display:block;line-height:1}
+  .ringNum span{font-size:12px;color:#8fb6a6;letter-spacing:.06em}
+  .ringNum small{display:block;color:#cfe0d8;font-family:"Inter";font-size:12.5px;margin-top:7px;max-width:20ch;line-height:1.4}
+
+  .signals{display:flex;flex-direction:column;gap:9px;position:relative;z-index:1}
+  .sig{display:flex;align-items:center;gap:11px;font-size:13px;color:#dbeae2}
+  .sig i{width:9px;height:9px;border-radius:50%;flex:none;position:relative}
+  .sig i::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1px solid currentColor;opacity:.5;animation:pulse 2.4s ease-out infinite}
+  .sig.g i{background:#5FD39B;color:#5FD39B}
+  .sig.a i{background:#E7C15A;color:#E7C15A;animation-delay:.4s}
+  .sig.r i{background:#E58A7E;color:#E58A7E;animation-delay:.8s}
+  .sig .mono{margin-left:auto;color:#8fb6a6;font-size:11px}
+  @keyframes pulse{0%{transform:scale(.7);opacity:.7}100%{transform:scale(1.5);opacity:0}}
+
+  /* ---------- Tabs nav ---------- */
+  .tabsNav{position:sticky;top:64px;z-index:40;background:rgba(234,238,234,.9);backdrop-filter:blur(10px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .tabsNav .inner{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+  .tabsNav .inner::-webkit-scrollbar{display:none}
+  .tab{
+    appearance:none;border:none;background:none;font:inherit;cursor:pointer;
+    padding:15px 16px 13px;color:var(--muted);font-weight:500;font-size:14px;white-space:nowrap;
+    border-bottom:2px solid transparent;transition:.18s;display:flex;align-items:center;gap:9px;
+  }
+  .tab .n{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--gold);opacity:.65}
+  .tab:hover{color:var(--ink)}
+  .tab[aria-selected="true"]{color:var(--brand-deep);border-color:var(--brand)}
+  .tab[aria-selected="true"] .n{opacity:1}
+
+  /* ---------- Panels ---------- */
+  main{padding:44px 0 90px;min-height:60vh}
+  .panel{display:none;animation:fade .45s ease both}
+  .panel.on{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+  .phead{margin-bottom:26px;max-width:62ch}
+  .phead h2{font-size:clamp(1.6rem,3.2vw,2.1rem)}
+  .phead p{color:var(--ink-soft);margin-top:10px;font-size:1.02rem}
+
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:var(--shadow)}
+
+  /* Alcance */
+  .cols2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  @media(max-width:720px){.cols2{grid-template-columns:1fr}}
+  .scopeHead{display:flex;align-items:center;gap:10px;font-weight:600;font-size:.95rem;margin-bottom:14px}
+  .scopeHead .badge{font-family:"IBM Plex Mono",monospace;font-size:10.5px;font-weight:600;letter-spacing:.06em;padding:4px 9px;border-radius:6px}
+  .badge.inc{background:var(--ok-tint);color:var(--ok)}
+  .badge.exc{background:var(--crit-tint);color:var(--crit)}
+  .list{list-style:none;display:flex;flex-direction:column;gap:11px}
+  .list li{display:flex;gap:11px;font-size:14.5px;color:var(--ink-soft);align-items:flex-start}
+  .list li::before{content:"";width:7px;height:7px;border-radius:2px;flex:none;margin-top:8px}
+  .list.inc li::before{background:var(--ok)}
+  .list.exc li::before{background:var(--crit)}
+
+  /* Roles */
+  .roles{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  @media(max-width:720px){.roles{grid-template-columns:1fr}}
+  .role{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--shadow);transition:.2s}
+  .role:hover{transform:translateY(-3px);border-color:var(--brand)}
+  .role .tag{font-family:"IBM Plex Mono",monospace;font-size:10.5px;font-weight:600;letter-spacing:.07em;color:var(--gold)}
+  .role h3{font-family:"Inter";font-size:1.06rem;font-weight:600;margin:6px 0 12px}
+  .role ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+  .role li{font-size:13.5px;color:var(--ink-soft);padding-left:16px;position:relative}
+  .role li::before{content:"→";position:absolute;left:0;color:var(--brand);font-weight:600}
+
+  /* Metrics */
+  .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media(max-width:720px){.kpis{grid-template-columns:1fr 1fr}}
+  @media(max-width:460px){.kpis{grid-template-columns:1fr}}
+  .kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--shadow)}
+  .kpi .num{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:2rem;color:var(--brand-deep);letter-spacing:-.02em}
+  .kpi .num .u{font-size:1rem;color:var(--muted)}
+  .kpi .lbl{font-size:13px;color:var(--ink-soft);margin-top:4px;font-weight:500}
+  .kpi .goal{font-family:"IBM Plex Mono",monospace;font-size:10.5px;color:var(--gold);letter-spacing:.05em;text-transform:uppercase;margin-top:10px}
+
+  .penal{margin-top:26px}
+  .penal h3{font-family:"Inter";font-size:1.05rem;font-weight:600;margin-bottom:6px}
+  .penal p{color:var(--muted);font-size:13.5px;margin-bottom:16px;max-width:62ch}
+  .ptable{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
+  .ptable th,.ptable td{text-align:left;padding:13px 18px;font-size:13.5px;border-bottom:1px solid var(--line)}
+  .ptable th{background:var(--surface-2);font-weight:600;font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .ptable tr:last-child td{border-bottom:none}
+  .ptable td:last-child{font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--brand-deep)}
+
+  /* Tiempos: table + simulator */
+  .stable{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);margin-bottom:34px}
+  .stable th,.stable td{text-align:left;padding:14px 18px;font-size:13.8px;border-bottom:1px solid var(--line);vertical-align:top}
+  .stable th{background:var(--brand-deep);color:#eaf2ed;font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;font-weight:600}
+  .stable tr:last-child td{border-bottom:none}
+  .sev{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:13.5px}
+  .sev i{width:9px;height:9px;border-radius:50%}
+  .sev.c i{background:var(--crit)} .sev.m i{background:var(--med)} .sev.b i{background:var(--ok)} .sev.p i{background:var(--muted)}
+  .stable td.t{font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--brand-deep);white-space:nowrap}
+
+  .simWrap{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:var(--shadow)}
+  .simWrap .st{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+  .simWrap .st .mono{font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--gold);font-weight:600}
+  .simWrap h3{font-family:"Inter";font-size:1.15rem;font-weight:600}
+  .simWrap>p{color:var(--muted);font-size:13.5px;margin:6px 0 18px;max-width:60ch}
+  .sevBtns{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:20px}
+  .sevBtn{
+    appearance:none;font:inherit;cursor:pointer;font-size:13.5px;font-weight:600;
+    padding:9px 16px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface-2);
+    color:var(--ink-soft);transition:.18s;display:inline-flex;align-items:center;gap:8px;
+  }
+  .sevBtn i{width:9px;height:9px;border-radius:50%}
+  .sevBtn:hover{border-color:var(--ink-soft)}
+  .sevBtn.active{color:#fff;border-color:transparent}
+  .sevBtn.active.c{background:var(--crit)} .sevBtn.active.m{background:var(--med)}
+  .sevBtn.active.b{background:var(--ok)} .sevBtn.active.p{background:var(--muted)}
+
+  .simOut{border-top:1px solid var(--line);padding-top:20px;display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center}
+  @media(max-width:600px){.simOut{grid-template-columns:1fr;gap:16px}}
+  .simTimes{display:flex;gap:26px}
+  .simTimes .cell .k{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .simTimes .cell .val{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:1.6rem;color:var(--brand-deep);transition:.25s}
+  .simCase{background:var(--surface-2);border-radius:12px;padding:14px 16px;font-size:13.5px;color:var(--ink-soft);border-left:3px solid var(--brand)}
+  .simCase b{color:var(--ink)}
+
+  /* Monitoreo */
+  .flow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:26px}
+  @media(max-width:720px){.flow{grid-template-columns:1fr 1fr}}
+  .step{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--shadow);position:relative}
+  .step .n{font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:600;color:#fff;background:var(--brand);width:24px;height:24px;border-radius:7px;display:grid;place-items:center;margin-bottom:12px}
+  .step h4{font-family:"Inter";font-size:.95rem;font-weight:600;margin-bottom:5px}
+  .step p{font-size:12.8px;color:var(--muted)}
+  .monGrid{display:grid;grid-template-columns:1.2fr .8fr;gap:20px}
+  @media(max-width:720px){.monGrid{grid-template-columns:1fr}}
+  .cta{
+    display:inline-flex;align-items:center;gap:9px;background:var(--brand-deep);color:#fff;
+    font-weight:600;font-size:14px;padding:12px 20px;border-radius:11px;transition:.2s;border:none;cursor:pointer;
+  }
+  .cta:hover{background:var(--brand);transform:translateY(-2px)}
+  .cta.ghost{background:transparent;color:var(--brand-deep);border:1.5px solid var(--line)}
+  .cta.ghost:hover{border-color:var(--brand);background:var(--brand-tint)}
+  .links{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+
+  footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:12.5px}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  footer .mono{color:var(--gold)}
+
+  :focus-visible{outline:2.5px solid var(--brand);outline-offset:2px;border-radius:4px}
+
+  /* ---------- Portada institucional ---------- */
+  .cover{
+    position:fixed;inset:0;z-index:200;background:var(--bg);
+    display:grid;place-items:center;padding:32px 24px;overflow-y:auto;
+    animation:coverIn .5s ease both;
+  }
+  .cover.hide{animation:coverOut .55s ease forwards;pointer-events:none}
+  @keyframes coverIn{from{opacity:0}to{opacity:1}}
+  @keyframes coverOut{to{opacity:0;transform:scale(1.015);visibility:hidden}}
+  body.locked{overflow:hidden}
+
+  .sheet{
+    width:100%;max-width:640px;background:var(--surface);border:1px solid var(--line);
+    border-radius:18px;box-shadow:var(--shadow);padding:40px 44px 34px;text-align:center;
+  }
+  @media(max-width:560px){.sheet{padding:30px 22px}}
+  .crest{
+    width:60px;height:60px;border-radius:50%;margin:0 auto 18px;
+    background:var(--brand-deep);color:#fff;display:grid;place-items:center;
+    font-family:"Spectral",serif;font-weight:700;font-size:22px;letter-spacing:.02em;
+    box-shadow:inset 0 0 0 2px rgba(255,255,255,.12), 0 0 0 5px var(--brand-tint);
+  }
+  .cover .uni{font-family:"Spectral",serif;font-weight:700;font-size:1.18rem;line-height:1.25;letter-spacing:-.01em}
+  .cover .fac{color:var(--ink-soft);font-size:.92rem;font-weight:500;margin-top:6px;max-width:42ch;margin-left:auto;margin-right:auto}
+  .rule{height:1px;background:var(--line);margin:22px 0}
+  .fields{display:flex;flex-direction:column;gap:10px;text-align:left;max-width:420px;margin:0 auto}
+  .field{display:flex;gap:10px;font-size:14px;align-items:baseline}
+  .field .lab{font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--gold);min-width:96px;flex:none}
+  .field .val{color:var(--ink);font-weight:500}
+  .cover h1.title{font-family:"Spectral",serif;font-size:1.5rem;font-weight:700;margin:24px 0 4px;color:var(--brand-deep)}
+
+  .team{margin:22px 0 6px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .team .th{display:flex;background:var(--surface-2);font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .team .tr{display:flex;border-top:1px solid var(--line);font-size:13px}
+  .team .c1{flex:1;text-align:left;padding:9px 14px}
+  .team .c2{width:118px;text-align:left;padding:9px 14px;font-family:"IBM Plex Mono",monospace;color:var(--ink-soft);border-left:1px solid var(--line)}
+
+  .catedra{margin-top:20px;font-size:13.5px;color:var(--ink-soft)}
+  .catedra b{color:var(--ink)}
+  .catedra .date{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted);margin-top:4px}
+
+  .continue{
+    margin-top:26px;appearance:none;border:none;cursor:pointer;font:inherit;
+    background:var(--brand-deep);color:#fff;font-weight:600;font-size:15px;
+    padding:14px 34px;border-radius:12px;transition:.2s;
+    display:inline-flex;align-items:center;gap:10px;box-shadow:0 8px 22px -12px var(--brand-deep);
+  }
+  .continue:hover{background:var(--brand);transform:translateY(-2px)}
+  .continue svg{transition:.2s}
+  .continue:hover svg{transform:translateX(3px)}
+
+  @media print{.cover{display:none!important}}
+
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  }
+  @media print{
+    header,.tabsNav,.print,.sevBtns,.cta{display:none!important}
+    .panel{display:block!important;page-break-inside:avoid;margin-bottom:30px}
+    body{background:#fff}
+  }
+</style>
+</head>
+<body class="locked">
+
+<!-- ===== Portada ===== -->
+<div class="cover" id="cover">
+  <div class="sheet">
+    <div class="uni">Universidad Nacional Autónoma de Honduras</div>
+    <div class="fac">Facultad de Ciencias Económicas, Administrativas y Contables</div>
+
+    <div class="rule"></div>
+
+    <div class="fields">
+      <div class="field"><span class="lab">Asignatura</span><span class="val">Políticas Públicas y Gobierno de TI — virtual</span></div>
+      <div class="field"><span class="lab">Tarea</span><span class="val">SLA Interactivo</span></div>
+      <div class="field"><span class="lab">Sección</span><span class="val">1600</span></div>
+      <div class="field"><span class="lab">Grupo</span><span class="val">#3</span></div>
+    </div>
+
+    <h1 class="title">Presentado por</h1>
+    <div class="team">
+      <div class="th"><div class="c1">Nombre completo</div><div class="c2">Cuenta</div></div>
+      <div class="tr"><div class="c1">Oslin Ariel Barahona Padilla</div><div class="c2">20181007949</div></div>
+      <div class="tr"><div class="c1">Elmer Alexis Peña Quintanilla</div><div class="c2">20191003881</div></div>
+      <div class="tr"><div class="c1">Cristopher Daniel Valle Canales</div><div class="c2">20221002792</div></div>
+      <div class="tr"><div class="c1">Eduardo Enrique Estrada Martínez</div><div class="c2">20212220075</div></div>
+      <div class="tr"><div class="c1">Lizeth Guadalupe Ávila Sevilla</div><div class="c2">20221003635</div></div>
+    </div>
+
+    <div class="catedra">
+      Catedrático: <b>Marco Ávila</b>
+      <div class="date">15 / 07 / 2026</div>
+    </div>
+
+    <button class="continue" id="continueBtn">
+      Continuar
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </button>
+  </div>
+</div>
+
+<header>
+  <div class="wrap bar">
+    <div class="brand">
+      <span class="dot">A</span>
+      <span>Mesa de Ayuda Académica
+        <small>Dirección de Tecnología Educativa · DTE</small>
+      </span>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px">
+      <button class="print" id="backCover" aria-label="Volver a la portada">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+        Portada
+      </button>
+      <button class="print" onclick="window.print()" aria-label="Guardar como PDF">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v8H6z"/></svg>
+        Guardar PDF
+      </button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Acuerdo de Nivel de Servicio (SLA) · v1.0</div>
+    <div class="heroGrid">
+      <div>
+        <h1>Soporte a Plataformas Académicas</h1>
+        <p class="lede">Garantizamos que el <b>aula virtual</b>, el <b>sistema de calificaciones</b> y los <b>exámenes en línea</b> estén disponibles y funcionando para docentes y estudiantes, resolviendo cada incidencia dentro de tiempos acordados y medibles.</p>
+        <div class="meta">
+          <div><div class="k">Cliente</div><div class="v">Coordinaciones Académicas</div></div>
+          <div><div class="k">Horario mesa</div><div class="v">Lun–Vie · 7:00–21:00</div></div>
+          <div><div class="k">Incidencias críticas</div><div class="v">24 × 7 (exámenes)</div></div>
+          <div><div class="k">Vigencia</div><div class="v">12 meses · renovable</div></div>
+        </div>
+      </div>
+
+      <div class="console" aria-label="Estado de disponibilidad de la plataforma">
+        <div>
+          <div class="sub">Disponibilidad garantizada</div>
+          <h3>Estado de la plataforma</h3>
+        </div>
+        <div class="ringWrap">
+          <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
+            <circle class="track" cx="60" cy="60" r="52"></circle>
+            <circle class="prog" cx="60" cy="60" r="52" id="ring"></circle>
+          </svg>
+          <div class="ringNum">
+            <b><span id="avail">0.0</span>%</b>
+            <span>uptime mensual</span>
+            <small>Objetivo de servicio medido como promedio mensual.</small>
+          </div>
+        </div>
+        <div class="signals">
+          <div class="sig g"><i></i> Aula virtual · operativa <span class="mono">OK</span></div>
+          <div class="sig a"><i></i> Calificaciones · latencia media <span class="mono">WATCH</span></div>
+          <div class="sig r"><i></i> Ejemplo de caída · exámenes <span class="mono">SEV-1</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<nav class="tabsNav" aria-label="Secciones del SLA">
+  <div class="wrap inner" role="tablist">
+    <button class="tab" role="tab" aria-selected="true"  aria-controls="p1" id="t1"><span class="n">01</span> Alcance</button>
+    <button class="tab" role="tab" aria-selected="false" aria-controls="p2" id="t2"><span class="n">02</span> Roles</button>
+    <button class="tab" role="tab" aria-selected="false" aria-controls="p3" id="t3"><span class="n">03</span> Métricas / KPIs</button>
+    <button class="tab" role="tab" aria-selected="false" aria-controls="p4" id="t4"><span class="n">04</span> Tiempos</button>
+    <button class="tab" role="tab" aria-selected="false" aria-controls="p5" id="t5"><span class="n">05</span> Monitoreo</button>
+  </div>
+</nav>
+
+<main>
+  <div class="wrap">
+
+    <!-- 01 ALCANCE -->
+    <section class="panel on" id="p1" role="tabpanel" aria-labelledby="t1">
+      <div class="phead">
+        <h2>Alcance y limitaciones</h2>
+        <p>El servicio cubre el funcionamiento de las plataformas académicas oficiales. Todo lo que queda fuera se declara de forma explícita para evitar expectativas ambiguas.</p>
+      </div>
+      <div class="cols2">
+        <div class="card">
+          <div class="scopeHead"><span class="badge inc">INCLUYE</span> Cubierto por este SLA</div>
+          <ul class="list inc">
+            <li>Acceso y autenticación al aula virtual (LMS).</li>
+            <li>Registro y publicación de calificaciones.</li>
+            <li>Configuración y disponibilidad de exámenes y evaluaciones en línea.</li>
+            <li>Carga de materiales y recursos del curso.</li>
+            <li>Restablecimiento de contraseñas y desbloqueo de cuentas.</li>
+            <li>Disponibilidad del servidor y respaldo de la plataforma.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="scopeHead"><span class="badge exc">NO INCLUYE</span> Fuera de alcance</div>
+          <ul class="list exc">
+            <li>Internet o equipo personal del estudiante o docente.</li>
+            <li>Contenido pedagógico del curso (a cargo del docente).</li>
+            <li>Software de terceros no integrado oficialmente.</li>
+            <li>Fallas de energía o red en el domicilio del usuario.</li>
+            <li>Capacitación didáctica en el uso de la plataforma (servicio aparte).</li>
+            <li>Incidencias reportadas por canales no oficiales.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 ROLES -->
+    <section class="panel" id="p2" role="tabpanel" aria-labelledby="t2">
+      <div class="phead">
+        <h2>Roles y responsabilidades</h2>
+        <p>La atención se organiza por niveles. Cada incidencia escala solo cuando el nivel anterior no puede resolverla, lo que mantiene tiempos y responsabilidades claros.</p>
+      </div>
+      <div class="roles">
+        <div class="role">
+          <div class="tag">USUARIO</div>
+          <h3>Docente y Estudiante</h3>
+          <ul>
+            <li>Reportar por el canal oficial de tickets.</li>
+            <li>Describir el problema con detalle y evidencia.</li>
+            <li>Usar la plataforma de forma correcta.</li>
+          </ul>
+        </div>
+        <div class="role">
+          <div class="tag">NIVEL 1 · FRONT-END</div>
+          <h3>Mesa de Ayuda</h3>
+          <ul>
+            <li>Recibir, clasificar y priorizar los tickets.</li>
+            <li>Atención inicial y restablecimiento de accesos.</li>
+            <li>Escalar lo no resuelto al Nivel 2.</li>
+          </ul>
+        </div>
+        <div class="role">
+          <div class="tag">NIVEL 2 · TÉCNICO</div>
+          <h3>Soporte Técnico</h3>
+          <ul>
+            <li>Diagnóstico avanzado y configuración.</li>
+            <li>Incidencias de funcionamiento de la plataforma.</li>
+            <li>Documentar la solución para casos futuros.</li>
+          </ul>
+        </div>
+        <div class="role">
+          <div class="tag">NIVEL 3 · PROVEEDOR</div>
+          <h3>Infraestructura / LMS</h3>
+          <ul>
+            <li>Fallas de servidores e infraestructura base.</li>
+            <li>Actualizaciones y parches del LMS.</li>
+            <li>Continuidad y respaldos del servicio.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 METRICAS -->
+    <section class="panel" id="p3" role="tabpanel" aria-labelledby="t3">
+      <div class="phead">
+        <h2>Métricas de desempeño (KPIs)</h2>
+        <p>Indicadores medibles que definen la calidad del servicio y se reportan cada mes al cliente.</p>
+      </div>
+      <div class="kpis">
+        <div class="kpi"><div class="num">99.9<span class="u">%</span></div><div class="lbl">Disponibilidad mensual de la plataforma</div><div class="goal">Objetivo ≥ 99.9%</div></div>
+        <div class="kpi"><div class="num">70<span class="u">%</span></div><div class="lbl">Tickets resueltos en primer contacto</div><div class="goal">Objetivo ≥ 70%</div></div>
+        <div class="kpi"><div class="num">97.7<span class="u">%</span></div><div class="lbl">Respaldos (backups) exitosos</div><div class="goal">Objetivo ≥ 97.7%</div></div>
+        <div class="kpi"><div class="num">95<span class="u">%</span></div><div class="lbl">Cumplimiento de tiempos de respuesta</div><div class="goal">Objetivo ≥ 95%</div></div>
+        <div class="kpi"><div class="num">90<span class="u">%</span></div><div class="lbl">Satisfacción del usuario (CSAT)</div><div class="goal">Objetivo ≥ 90%</div></div>
+        <div class="kpi"><div class="num">4<span class="u">h</span></div><div class="lbl">Recuperación máxima tras caída (RTO)</div><div class="goal">Objetivo ≤ 4 h</div></div>
+      </div>
+
+      <div class="penal">
+        <h3>Compensaciones por incumplimiento</h3>
+        <p>Si la disponibilidad mensual cae por debajo de lo garantizado, el cliente recibe un crédito sobre el costo del servicio del mes afectado.</p>
+        <table class="ptable">
+          <thead><tr><th>Disponibilidad del mes</th><th>Compensación (crédito)</th></tr></thead>
+          <tbody>
+            <tr><td>98% a 99.9%</td><td>10%</td></tr>
+            <tr><td>95% a &lt;98%</td><td>20%</td></tr>
+            <tr><td>90% a &lt;95%</td><td>30%</td></tr>
+            <tr><td>Menor a 90%</td><td>50%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 04 TIEMPOS -->
+    <section class="panel" id="p4" role="tabpanel" aria-labelledby="t4">
+      <div class="phead">
+        <h2>Tiempos de respuesta y resolución</h2>
+        <p>La severidad se asigna según urgencia e impacto. El tiempo de respuesta cuenta desde que se abre el ticket hasta el primer contacto del equipo.</p>
+      </div>
+
+      <table class="stable">
+        <thead><tr><th>Severidad</th><th>Descripción</th><th>Respuesta</th><th>Resolución</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><span class="sev c"><i></i>Crítico</span></td>
+            <td>Sin servicio: la plataforma está caída o los exámenes en curso son inaccesibles.</td>
+            <td class="t">30 min</td><td class="t">4 h</td>
+          </tr>
+          <tr>
+            <td><span class="sev m"><i></i>Medio</span></td>
+            <td>Servicio degradado: funciona con fallas (ej. no cargan calificaciones).</td>
+            <td class="t">2 h</td><td class="t">8 h</td>
+          </tr>
+          <tr>
+            <td><span class="sev b"><i></i>Bajo</span></td>
+            <td>Consulta de uso o error menor que no afecta la operación.</td>
+            <td class="t">24 h</td><td class="t">3 días háb.</td>
+          </tr>
+          <tr>
+            <td><span class="sev p"><i></i>Planificado</span></td>
+            <td>Solicitud de cambio o mejora (RFC) sin urgencia.</td>
+            <td class="t">Programado</td><td class="t">Según plan</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="simWrap">
+        <div class="st"><span class="mono">Interactivo</span></div>
+        <h3>Simulador de severidad</h3>
+        <p>Elige el tipo de incidencia para ver qué tiempos se comprometen y un caso de ejemplo.</p>
+        <div class="sevBtns" role="group" aria-label="Seleccionar severidad">
+          <button class="sevBtn c active" data-sev="c"><i style="background:var(--crit)"></i>Crítico</button>
+          <button class="sevBtn m" data-sev="m"><i style="background:var(--med)"></i>Medio</button>
+          <button class="sevBtn b" data-sev="b"><i style="background:var(--ok)"></i>Bajo</button>
+          <button class="sevBtn p" data-sev="p"><i style="background:var(--muted)"></i>Planificado</button>
+        </div>
+        <div class="simOut">
+          <div class="simTimes">
+            <div class="cell"><div class="k">Respuesta</div><div class="val" id="simTR">30 min</div></div>
+            <div class="cell"><div class="k">Resolución</div><div class="val" id="simTdR">4 h</div></div>
+          </div>
+          <div class="simCase" id="simCase"><b>Ejemplo:</b> Durante la semana de exámenes finales el aula virtual deja de responder y ningún estudiante puede entregar. Se atiende de inmediato como incidencia crítica.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 MONITOREO -->
+    <section class="panel" id="p5" role="tabpanel" aria-labelledby="t5">
+      <div class="phead">
+        <h2>Mecanismo de monitoreo y seguimiento</h2>
+        <p>Cada incidencia se registra y sigue en un gestor de tickets bajo prácticas ITIL, con reportes mensuales al cliente.</p>
+      </div>
+
+      <div class="flow">
+        <div class="step"><div class="n">1</div><h4>Reporte</h4><p>El usuario abre un ticket por el portal oficial de la mesa de ayuda.</p></div>
+        <div class="step"><div class="n">2</div><h4>Clasificación</h4><p>Se asigna severidad y responsable según urgencia e impacto.</p></div>
+        <div class="step"><div class="n">3</div><h4>Atención</h4><p>Diagnóstico y solución dentro de los tiempos comprometidos.</p></div>
+        <div class="step"><div class="n">4</div><h4>Cierre</h4><p>Notificación automática al usuario y registro para métricas.</p></div>
+      </div>
+
+      <div class="monGrid">
+        <div class="card">
+          <div class="scopeHead"><span class="badge inc" style="background:var(--brand-tint);color:var(--brand-deep)">SEGUIMIENTO</span> Qué se mide y se reporta</div>
+          <ul class="list inc" style="margin-top:4px">
+            <li>Monitoreo 24×7 de la disponibilidad del servidor.</li>
+            <li>Informe mensual: uptime, número de tickets y tiempos medios.</li>
+            <li>Tablero en vivo con el estado de cada servicio.</li>
+            <li>Notificación automática al resolver o anotar el ticket.</li>
+          </ul>
+        </div>
+        <div class="card" style="display:flex;flex-direction:column;justify-content:center">
+          <h3 style="font-family:Inter;font-size:1.05rem;font-weight:600;margin-bottom:6px">Canal oficial</h3>
+          <p style="color:var(--muted);font-size:13.5px;margin-bottom:16px">Todo reporte y consulta se gestiona en un único lugar para poder medir el servicio.</p>
+          <div class="links">
+            <button class="cta" onclick="alert('Portal de incidencias (demo). Aquí abriría el gestor de tickets del área de TI.')">Abrir portal de incidencias</button>
+            <button class="cta ghost" onclick="document.getElementById('t3').click();window.scrollTo({top:0,behavior:'smooth'})">Ver KPIs del mes</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>SLA Soporte a Plataformas Académicas · Documento de demostración</span>
+    <span class="mono">DTE · v1.0 · uptime 99.9%</span>
+  </div>
+</footer>
+
+<script>
+  // ---- Portada ----
+  const cover = document.getElementById('cover');
+  document.getElementById('continueBtn').addEventListener('click',()=>{
+    cover.classList.add('hide');
+    document.body.classList.remove('locked');
+    setTimeout(()=>{ cover.style.display='none'; }, 560);
+    window.scrollTo({top:0,behavior:'auto'});
+  });
+  document.getElementById('backCover').addEventListener('click',()=>{
+    cover.style.display='grid';
+    // reflow para reiniciar la animación de entrada
+    void cover.offsetWidth;
+    cover.classList.remove('hide');
+    document.body.classList.add('locked');
+    window.scrollTo({top:0,behavior:'auto'});
+  });
+
+  // ---- Tabs ----
+  const tabs = Array.from(document.querySelectorAll('.tab'));
+  const panels = Array.from(document.querySelectorAll('.panel'));
+  function activate(i){
+    tabs.forEach((t,k)=>t.setAttribute('aria-selected', k===i));
+    panels.forEach((p,k)=>p.classList.toggle('on', k===i));
+  }
+  tabs.forEach((t,i)=>{
+    t.addEventListener('click',()=>activate(i));
+    t.addEventListener('keydown',e=>{
+      if(e.key==='ArrowRight'){e.preventDefault();const n=(i+1)%tabs.length;tabs[n].focus();activate(n);}
+      if(e.key==='ArrowLeft'){e.preventDefault();const n=(i-1+tabs.length)%tabs.length;tabs[n].focus();activate(n);}
+    });
+  });
+
+  // ---- Availability ring + counter ----
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const R = 52, C = 2*Math.PI*R, target = 99.9;
+  const ring = document.getElementById('ring');
+  const availEl = document.getElementById('avail');
+  ring.style.strokeDasharray = C;
+  ring.style.strokeDashoffset = C;
+  function runRing(){
+    ring.style.strokeDashoffset = C*(1 - target/100);
+    if(reduce){ availEl.textContent = target.toFixed(1); return; }
+    const start = performance.now(), dur = 1600;
+    function tick(now){
+      const p = Math.min((now-start)/dur,1);
+      const eased = 1-Math.pow(1-p,3);
+      availEl.textContent = (target*eased).toFixed(1);
+      if(p<1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(()=>setTimeout(runRing,250));
+
+  // ---- Severity simulator ----
+  const data = {
+    c:{tr:'30 min', tdr:'4 h', case:'<b>Ejemplo:</b> Durante la semana de exámenes finales el aula virtual deja de responder y ningún estudiante puede entregar. Se atiende de inmediato como incidencia crítica.'},
+    m:{tr:'2 h', tdr:'8 h', case:'<b>Ejemplo:</b> La plataforma funciona, pero al publicar calificaciones el sistema tarda o muestra errores intermitentes. Impacto medio que podría afectar la operación.'},
+    b:{tr:'24 h', tdr:'3 días háb.', case:'<b>Ejemplo:</b> Un docente pregunta cómo duplicar un examen de una sección a otra. Es una consulta de uso que no detiene el servicio.'},
+    p:{tr:'Programado', tdr:'Según plan', case:'<b>Ejemplo:</b> La coordinación solicita agregar un nuevo tipo de reporte de notas. Es una mejora (RFC) que se planifica sin urgencia.'}
+  };
+  const simTR = document.getElementById('simTR'),
+        simTdR = document.getElementById('simTdR'),
+        simCase = document.getElementById('simCase');
+  document.querySelectorAll('.sevBtn').forEach(b=>{
+    b.addEventListener('click',()=>{
+      document.querySelectorAll('.sevBtn').forEach(x=>x.classList.remove('active'));
+      b.classList.add('active');
+      const d = data[b.dataset.sev];
+      simTR.textContent = d.tr;
+      simTdR.textContent = d.tdr;
+      simCase.innerHTML = d.case;
+    });
+  });
+</script>
+</body>
+</html>
